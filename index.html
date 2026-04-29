@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM Mailson Manutenção</title>
+  <meta name="description" content="MM Mailson Manutenção — Serviços especializados em manutenção preventiva e corretiva para residências e comércios. Qualidade, agilidade e confiança desde o primeiro chamado.">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="pt-BR">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MM Mailson Manutenção">
+  <meta property="og:description" content="Serviços especializados em manutenção preventiva e corretiva para residências e comércios. Qualidade, agilidade e confiança desde o primeiro chamado.">
+  <meta property="og:image" content="https://www.mmmailsonmanutencoes.com.br/1777383737245_logotop.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mmmailsonmanutencoes.com.br">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="MM Mailson Manutenção">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MM Mailson Manutenção">
+  <meta name="twitter:description" content="Serviços especializados em manutenção preventiva e corretiva. Qualidade, agilidade e confiança.">
+  <meta name="twitter:image" content="https://www.mmmailsonmanutencoes.com.br/1777383737245_logotop.jpeg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="1777383737245_logotop.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="1777383737245_logotop.jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────
+       VARIÁVEIS
+    ───────────────────────────────────────── */
+    :root {
+      --dark:        #060f1e;
+      --navy:        #0d1f3c;
+      --navy2:       #122347;
+      --blue:        #1a4fd6;
+      --blue-hover:  #2563eb;
+      --accent:      #3b82f6;
+      --light-blue:  #93c5fd;
+      --white:       #f8faff;
+      --off-white:   #eef2fb;
+      --text:        #1e293b;
+      --muted:       #5a6f8f;
+      --border:      rgba(26,79,214,.18);
+      --border-dark: rgba(59,130,246,.14);
+
+      --font-h: 'Bebas Neue', sans-serif;
+      --font-b: 'Source Sans 3', sans-serif;
+
+      --header-h: 76px;
+      --tr: .3s ease;
+      --r: 12px;
+      --sh:    0 8px 32px rgba(6,15,30,.14);
+      --sh-lg: 0 20px 60px rgba(6,15,30,.22);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-b);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: var(--font-b); }
+
+    /* ─────────────────────────────────────────
+       UTILITÁRIOS
+    ───────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6rem;
+    }
+    .label.light { color: var(--light-blue); }
+
+    .sec-title {
+      font-family: var(--font-h);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: .95;
+      letter-spacing: .03em;
+      color: var(--dark);
+    }
+    .sec-title.light { color: var(--white); }
+
+    .sec-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-top: .9rem;
+      max-width: 540px;
+    }
+    .sec-desc.light { color: rgba(248,250,255,.65); }
+    .sec-desc.center { max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    /* BOTÕES */
+    .btn-prim {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: .875rem; font-weight: 700; letter-spacing: .05em;
+      padding: 13px 26px; border-radius: 8px;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
+    }
+    .btn-prim:hover {
+      background: var(--blue-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59,130,246,.38);
+    }
+    .btn-prim svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.08);
+      color: var(--white);
+      font-size: .875rem; font-weight: 600; letter-spacing: .05em;
+      padding: 13px 26px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.28);
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+    .btn-ghost:hover {
+      background: rgba(59,130,246,.2);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .btn-ghost svg { width: 16px; height: 16px; stroke: currentColor; fill: none; flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────
+       ÍCONES SVG GLOBAIS
+    ───────────────────────────────────────── */
+    .val-ico svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .serv-ico svg {
+      width: 30px; height: 30px;
+      stroke: var(--blue); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .cont-ico svg {
+      width: 22px; height: 22px;
+      stroke: var(--blue); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .qual-star svg {
+      width: 26px; height: 26px;
+      fill: #f59e0b; stroke: #f59e0b;
+      stroke-width: 1;
+    }
+    .about-badge .bnum svg {
+      width: 30px; height: 30px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMAÇÕES
+    ───────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .35; }
+    }
+
+    .anim { opacity: 0; }
+    .anim.on { animation: fadeInUp .65s ease forwards; }
+
+    /* ─────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(6,15,30,.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+      transition: background var(--tr), box-shadow var(--tr);
+    }
+    #header.scrolled {
+      background: rgba(6,15,30,1);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+    }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 11px;
+      flex-shrink: 0;
+    }
+    .logo-img {
+      height: 50px; width: auto; object-fit: contain;
+      border-radius: 6px;
+    }
+    .logo-txt {
+      font-family: var(--font-h);
+      font-size: 1.35rem; letter-spacing: .1em;
+      color: var(--white); line-height: 1;
+    }
+    .logo-txt small {
+      display: block;
+      font-family: var(--font-b);
+      font-size: .65rem; font-weight: 400;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--light-blue); margin-top: 3px;
+    }
+
+    nav { display: flex; align-items: center; gap: 1.8rem; }
+
+    nav a {
+      font-size: .82rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: rgba(248,250,255,.72);
+      position: relative;
+      transition: color var(--tr);
+    }
+    nav a::after {
+      content: '';
+      position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width var(--tr);
+      border-radius: 2px;
+    }
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 8px 18px !important;
+      border-radius: 7px !important;
+      transition: background var(--tr), transform var(--tr) !important;
+    }
+    .nav-cta:hover { background: var(--blue-hover) !important; transform: translateY(-1px) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* MENU TOGGLE */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 23px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all var(--tr);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* MOBILE NAV */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 999;
+      background: rgba(6,15,30,.98);
+      backdrop-filter: blur(14px);
+      flex-direction: column; gap: 0;
+      padding: 1rem 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+      animation: slideDown .25s ease;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: rgba(248,250,255,.78);
+      font-size: .9rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(59,130,246,.1);
+      transition: color var(--tr);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--accent); }
+    .mobile-nav .nav-cta {
+      margin-top: .75rem; text-align: center;
+      border-bottom: none !important; padding: .75rem !important;
+      border-radius: 8px !important;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      padding-top: var(--header-h);
+      background: var(--dark);
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 68% 65%, rgba(26,79,214,.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 18% 25%, rgba(59,130,246,.1) 0%, transparent 55%),
+        linear-gradient(90deg, rgba(6,15,30,.6) 0%, rgba(6,15,30,.2) 60%, transparent 100%);
+    }
+
+    .hero-mesh {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black, transparent);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black, transparent);
+    }
+
+    .hero-ring {
+      position: absolute; right: -100px; top: 50%;
+      transform: translateY(-50%);
+      width: 640px; height: 640px;
+      border: 1px solid rgba(59,130,246,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-ring::before {
+      content: '';
+      position: absolute; inset: 50px;
+      border: 1px solid rgba(59,130,246,.08);
+      border-radius: 50%;
+    }
+    .hero-ring::after {
+      content: '';
+      position: absolute; inset: 110px;
+      border: 1px solid rgba(59,130,246,.06);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      position: relative; z-index: 3;
+    }
+
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual-frame {
+      position: relative;
+      border-radius: 20px; overflow: hidden;
+      width: 100%; max-width: 480px;
+      aspect-ratio: 4/3;
+      box-shadow: var(--sh-lg);
+    }
+    .hero-visual-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.85) saturate(1.1);
+    }
+    .hero-visual-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,79,214,.35), rgba(6,15,30,.4));
+    }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(59,130,246,.14);
+      border: 1px solid rgba(59,130,246,.28);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--light-blue);
+      margin-bottom: 1.4rem;
+      animation: fadeIn .7s ease both;
+    }
+    .hero-pill i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s ease infinite;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-h);
+      font-size: clamp(4.2rem, 9vw, 8rem);
+      line-height: .88; letter-spacing: .025em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(0,0,0,.5);
+      margin-bottom: 1.4rem;
+      animation: fadeInUp .85s .2s ease both;
+    }
+    .hero h1 em { color: var(--accent); font-style: normal; display: block; }
+
+    .hero h2 {
+      font-family: var(--font-b);
+      font-size: clamp(.95rem, 2.2vw, 1.2rem);
+      font-weight: 400; line-height: 1.7;
+      color: rgba(248,250,255,.9);
+      text-shadow: 0 1px 12px rgba(0,0,0,.5);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp .85s .38s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeInUp .85s .54s ease both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 3.5rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.09);
+      animation: fadeInUp .85s .7s ease both;
+    }
+    .hstat-val {
+      font-family: var(--font-h);
+      font-size: 2.4rem; letter-spacing: .03em;
+      color: var(--white); line-height: 1;
+    }
+    .hstat-val sup { color: var(--accent); font-size: 1.6rem; }
+    .hstat-lbl {
+      font-size: .75rem; text-transform: uppercase;
+      letter-spacing: .12em; color: rgba(248,250,255,.45);
+      margin-top: 4px;
+    }
+
+    /* ─────────────────────────────────────────
+       TIRA AZUL
+    ───────────────────────────────────────── */
+    .strip {
+      background: var(--blue); padding: 1.1rem 0;
+      overflow: hidden;
+    }
+    .strip-inner {
+      display: flex; gap: 2.8rem; align-items: center;
+      white-space: nowrap;
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: 9px;
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.9); flex-shrink: 0;
+    }
+    .strip-item::before {
+      content: '';
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,.5); flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       SOBRE
+    ───────────────────────────────────────── */
+    #sobre { padding: 100px 0; background: var(--white); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    /* visual lado esquerdo */
+    .about-vis {
+      position: relative;
+      padding: 24px 24px 44px 0;
+    }
+    .about-frame {
+      position: relative; z-index: 1;
+      border-radius: 14px; overflow: hidden;
+      background: var(--navy);
+      aspect-ratio: 1/1.1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem;
+      box-shadow: var(--sh-lg);
+    }
+    .about-frame img {
+      width: 72%; filter: brightness(1.1) drop-shadow(0 0 30px rgba(59,130,246,.3));
+    }
+    .about-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(150deg, rgba(26,79,214,.12), rgba(6,15,30,.3));
+      pointer-events: none;
+    }
+    .deco-sq {
+      position: absolute; bottom: 20px; right: 0;
+      width: 100px; height: 100px;
+      background: var(--blue); border-radius: 10px;
+      z-index: 0;
+    }
+    .deco-brd {
+      position: absolute; top: 0; left: -16px;
+      width: 76px; height: 76px;
+      border: 3px solid var(--accent); border-radius: 10px;
+      z-index: 0;
+    }
+    .about-badge {
+      position: absolute; bottom: 32px; right: -12px; z-index: 3;
+      background: var(--dark);
+      border: 1px solid rgba(59,130,246,.3);
+      border-radius: 12px;
+      padding: 14px 20px; text-align: center;
+      box-shadow: var(--sh);
+    }
+    .about-badge .bnum {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); line-height: 1;
+    }
+    .about-badge .blbl {
+      font-size: .68rem; font-weight: 700;
+      color: rgba(248,250,255,.5); letter-spacing: .1em;
+      text-transform: uppercase; margin-top: 5px; display: block;
+    }
+
+    /* conteúdo lado direito */
+    .mvv { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 2.5rem; }
+
+    .mvv-card {
+      background: var(--off-white);
+      border-radius: 10px; padding: 1.4rem;
+      border-left: 3px solid var(--blue);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .mvv-card:first-child { grid-column: span 2; }
+    .mvv-card:hover { transform: translateY(-4px); box-shadow: var(--sh); }
+
+    .mvv-card h3 {
+      font-family: var(--font-h); font-size: 1.2rem;
+      letter-spacing: .05em; color: var(--dark); margin-bottom: .4rem;
+    }
+    .mvv-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─────────────────────────────────────────
+       VALORES
+    ───────────────────────────────────────── */
+    #valores { padding: 90px 0; background: var(--dark); }
+
+    .valores-hd { text-align: center; margin-bottom: 3.5rem; }
+
+    .val-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .val-card {
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--r); padding: 2rem 1.75rem;
+      text-align: center;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+    .val-card:hover {
+      background: rgba(26,79,214,.14);
+      border-color: rgba(59,130,246,.36);
+      transform: translateY(-6px);
+    }
+    .val-ico {
+      width: 54px; height: 54px;
+      background: rgba(59,130,246,.12);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .9rem;
+      transition: background var(--tr);
+    }
+    .val-card:hover .val-ico { background: rgba(59,130,246,.22); }
+
+    .val-card h3 {
+      font-family: var(--font-h); font-size: 1.2rem;
+      letter-spacing: .05em; color: var(--white); margin-bottom: .4rem;
+    }
+    .val-card p { font-size: .84rem; color: rgba(248,250,255,.5); line-height: 1.55; }
+
+    /* ─────────────────────────────────────────
+       SERVIÇOS
+    ───────────────────────────────────────── */
+    #servicos { padding: 100px 0; background: var(--off-white); }
+
+    .serv-hd {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; gap: 2rem; margin-bottom: 3.5rem;
+    }
+
+    .serv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+    .serv-card {
+      background: var(--white);
+      border-radius: var(--r); padding: 2.5rem;
+      border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .serv-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+    }
+    .serv-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); }
+
+    .serv-ico {
+      width: 62px; height: 62px;
+      background: rgba(26,79,214,.08);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+    .serv-tag {
+      display: inline-block;
+      background: rgba(26,79,214,.09); color: var(--blue);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px; margin-bottom: .9rem;
+    }
+    .serv-card h3 {
+      font-family: var(--font-h); font-size: 1.9rem;
+      letter-spacing: .03em; color: var(--dark); margin-bottom: .6rem;
+    }
+    .serv-card p { font-size: .925rem; color: var(--muted); line-height: 1.72; }
+
+    .serv-list { margin-top: 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .serv-list li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: .88rem; color: var(--text);
+    }
+    .serv-list li::before {
+      content: '✓'; color: var(--blue);
+      font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ─────────────────────────────────────────
+       PRODUTOS
+    ───────────────────────────────────────── */
+    #produtos { padding: 100px 0; background: var(--white); }
+
+    .prod-hd { text-align: center; margin-bottom: 3.5rem; }
+
+    .prod-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      max-width: 900px; margin: 0 auto;
+    }
+
+    .prod-card {
+      background: var(--off-white);
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--sh);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .prod-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); }
+
+    .prod-top {
+      position: relative; overflow: hidden;
+      height: 200px;
+    }
+    .prod-top img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.9);
+      transition: transform var(--tr);
+    }
+    .prod-card:hover .prod-top img { transform: scale(1.04); }
+    .prod-top::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(6,15,30,.1), rgba(6,15,30,.45));
+    }
+    .prod-body { padding: 1.75rem; }
+    .prod-body h3 {
+      font-family: var(--font-h); font-size: 1.75rem;
+      letter-spacing: .03em; color: var(--dark); margin-bottom: .5rem;
+    }
+    .prod-body p { font-size: .925rem; color: var(--muted); line-height: 1.72; margin-bottom: 1.25rem; }
+
+    /* ─────────────────────────────────────────
+       QUALIDADE / AVALIAÇÃO
+    ───────────────────────────────────────── */
+    #qualidade { padding: 100px 0; background: var(--dark); }
+
+    .qual-hd { text-align: center; margin-bottom: 3.5rem; }
+
+    .qual-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+    }
+    .qual-item {
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--r); padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+    .qual-item:hover {
+      background: rgba(26,79,214,.15);
+      border-color: rgba(59,130,246,.35);
+      transform: translateY(-5px);
+    }
+    .qual-star { display: flex; align-items: center; justify-content: center; margin-bottom: .6rem; }
+    .qual-item h3 {
+      font-size: .83rem; font-weight: 700;
+      color: var(--white); line-height: 1.35;
+    }
+
+    .qual-desc {
+      text-align: center; max-width: 580px;
+      margin: 3rem auto 0;
+    }
+    .qual-desc p { font-size: .95rem; color: rgba(248,250,255,.6); line-height: 1.75; }
+
+    /* ─────────────────────────────────────────
+       CONTATO
+    ───────────────────────────────────────── */
+    #contato { padding: 100px 0; background: var(--off-white); }
+
+    .cont-hd { text-align: center; margin-bottom: 3.5rem; }
+
+    .cont-grid {
+      display: grid; grid-template-columns: 1fr 1.25fr;
+      gap: 3rem; align-items: start;
+    }
+
+    .cont-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .cont-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .cont-ico {
+      width: 48px; height: 48px;
+      background: rgba(26,79,214,.1); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cont-item h3 {
+      font-family: var(--font-h); font-size: 1.05rem;
+      letter-spacing: .05em; color: var(--dark); margin-bottom: .25rem;
+    }
+    .cont-item p,
+    .cont-item a {
+      font-size: .875rem; color: var(--muted); line-height: 1.55;
+      transition: color var(--tr);
+    }
+    .cont-item a:hover { color: var(--blue); }
+
+    /* MAPA NO CONTATO */
+    .cont-map {
+      background: var(--white);
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      box-shadow: var(--sh);
+      overflow: hidden;
+      min-height: 480px;
+      display: flex; flex-direction: column;
+    }
+    .cont-map-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cont-map-header h3 {
+      font-family: var(--font-h); font-size: 1.85rem;
+      letter-spacing: .03em; color: var(--dark);
+    }
+    .cont-map-header p {
+      font-size: .875rem; color: var(--muted); margin-top: .3rem;
+    }
+    .cont-map iframe {
+      width: 100%; flex: 1;
+      border: none; display: block;
+      min-height: 380px;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--dark); padding: 60px 0 32px;
+      border-top: 1px solid var(--border-dark);
+    }
+    .foot-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .foot-brand p {
+      font-size: .875rem; color: rgba(248,250,255,.45);
+      line-height: 1.72; margin-top: 1rem; max-width: 270px;
+    }
+    .foot-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
+    .foot-social { display: flex; gap: .6rem; margin-top: 1.2rem; }
+    .soc-btn {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(248,250,255,.55);
+      transition: background var(--tr), border-color var(--tr), color var(--tr), transform var(--tr);
+    }
+    .soc-btn:hover {
+      background: rgba(59,130,246,.18);
+      border-color: rgba(59,130,246,.38);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .soc-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .foot-col h4 {
+      font-family: var(--font-h); font-size: 1.05rem;
+      letter-spacing: .1em; color: var(--white); margin-bottom: 1.2rem;
+    }
+    .foot-col ul { display: flex; flex-direction: column; gap: .7rem; }
+    .foot-col ul li a {
+      font-size: .84rem; color: rgba(248,250,255,.45);
+      transition: color var(--tr);
+    }
+    .foot-col ul li a:hover { color: var(--accent); }
+
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .foot-bottom p { font-size: .78rem; color: rgba(248,250,255,.3); }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLUTUANTE
+    ───────────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 998;
+      width: 56px; height: 56px;
+      background: #25d366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,.32);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .wa-float:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 22px rgba(37,211,102,.5);
+    }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVO
+    ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .val-grid { grid-template-columns: repeat(3, 1fr); }
+      .qual-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero h1 { font-size: clamp(4.2rem, 11vw, 9rem); }
+    }
+
+    @media (max-width: 768px) {
+      :root { --header-h: 68px; }
+
+      nav { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-vis { order: -1; max-width: 360px; margin: 0 auto; }
+      .about-badge { right: 0; }
+
+      .mvv { grid-template-columns: 1fr; }
+      .mvv-card:first-child { grid-column: span 1; }
+
+      .val-grid { grid-template-columns: 1fr 1fr; }
+
+      .serv-hd { flex-direction: column; align-items: flex-start; }
+      .serv-grid { grid-template-columns: 1fr; }
+
+      .prod-grid { grid-template-columns: 1fr; max-width: 480px; }
+
+      .qual-grid { grid-template-columns: 1fr 1fr; }
+
+      .cont-grid { grid-template-columns: 1fr; }
+
+      .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
+
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .val-grid { grid-template-columns: 1fr; }
+      .qual-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn-prim,
+      .hero-btns .btn-ghost { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════ -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="MM Mailson Manutenção — página inicial">
+        <img src="1777383737245_logotop.jpeg" alt="Logotipo MM Mailson Manutenção" class="logo-img">
+        <div class="logo-txt">
+          MM Mailson
+          <small>Manutenção</small>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#qualidade">Qualidade</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+
+      <button class="hamburger" id="ham" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+      <a href="#sobre"      onclick="closeMenu()">Sobre</a>
+      <a href="#servicos"   onclick="closeMenu()">Serviços</a>
+      <a href="#produtos"   onclick="closeMenu()">Produtos</a>
+      <a href="#qualidade"  onclick="closeMenu()">Qualidade</a>
+      <a href="#contato"    onclick="closeMenu()">Contato</a>
+      <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero" aria-labelledby="hero-h1">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-ring" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-pill" role="note">
+            <i aria-hidden="true"></i>
+            Manutenção profissional
+          </div>
+
+          <h1 id="hero-h1">
+            MM Mailson
+            <em>Manutenção</em>
+          </h1>
+
+          <h2>Solução rápida, resultado forte. Serviços de manutenção preventiva e corretiva para residências e comércios com qualidade, agilidade e confiança.</h2>
+
+          <div class="hero-btns">
+            <a href="https://wa.me/5546999829127"
+               class="btn-prim"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Solicitar serviço pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Solicitar serviço
+            </a>
+            <a href="#servicos" class="btn-ghost" aria-label="Ver nossos serviços">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+              Ver serviços
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Destaques da empresa">
+            <div>
+              <div class="hstat-val">100<sup>%</sup></div>
+              <div class="hstat-lbl">Comprometimento</div>
+            </div>
+            <div>
+              <div class="hstat-val">2<sup>+</sup></div>
+              <div class="hstat-lbl">Serviços especializados</div>
+            </div>
+            <div>
+              <div class="hstat-val">Seg<sup>–</sup>Sáb</div>
+              <div class="hstat-lbl">08:00 às 18:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-frame">
+            <img src="https://images.unsplash.com/photo-1616103755330-53688ce1c14b?fm=jpg&q=80&w=900&auto=format&fit=crop"
+                 alt="Ferramentas de manutenção"
+                 loading="eager">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- tira azul -->
+  <div class="strip" aria-hidden="true">
+    <div class="container">
+      <div class="strip-inner">
+        <span class="strip-item">Manutenção preventiva</span>
+        <span class="strip-item">Manutenção corretiva</span>
+        <span class="strip-item">Atendimento residencial</span>
+        <span class="strip-item">Atendimento comercial</span>
+        <span class="strip-item">Máquinas de lavar</span>
+        <span class="strip-item">Micro-ondas</span>
+        <span class="strip-item">Qualidade garantida</span>
+        <span class="strip-item">Agilidade no serviço</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SOBRE
+  ═══════════════════════════════════════ -->
+  <section id="sobre" aria-labelledby="sobre-h2">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- visual -->
+        <div class="about-vis anim">
+          <div class="about-frame">
+            <img src="1777383737245_logotop.jpeg" alt="Logo MM Mailson Manutenção em destaque">
+          </div>
+          <div class="deco-sq" aria-hidden="true"></div>
+          <div class="deco-brd" aria-hidden="true"></div>
+          <div class="about-badge" aria-hidden="true">
+            <span class="bnum">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </span>
+            <span class="blbl">Serviço confiável</span>
+          </div>
+        </div>
+
+        <!-- texto -->
+        <div class="anim" style="animation-delay:.18s">
+          <span class="label">Nossa história</span>
+          <h2 class="sec-title" id="sobre-h2">Sobre a MM Mailson Manutenção</h2>
+          <p class="sec-desc">
+            Fundada por Mailson, a empresa nasceu com o propósito de oferecer serviços de manutenção e
+            conserto com qualidade, confiança e agilidade — conquistando espaço no mercado local por meio
+            do comprometimento e da responsabilidade desde o primeiro dia.
+          </p>
+
+          <div class="mvv">
+            <div class="mvv-card">
+              <h3>Missão</h3>
+              <p>Oferecer serviços de manutenção e conserto com excelência, garantindo soluções rápidas, seguras e eficientes para nossos clientes, sempre com comprometimento e responsabilidade.</p>
+            </div>
+            <div class="mvv-card">
+              <h3>Visão</h3>
+              <p>Ser referência na região em serviços de manutenção, reconhecida pela qualidade, confiança e agilidade no atendimento.</p>
+            </div>
+            <div class="mvv-card">
+              <h3>Atuação</h3>
+              <p>Atendemos clientes residenciais e comerciais com soluções práticas e eficientes para reparos, instalações e manutenção em geral.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       VALORES
+  ═══════════════════════════════════════ -->
+  <section id="valores" aria-labelledby="val-h2">
+    <div class="container">
+      <div class="valores-hd anim">
+        <span class="label light">Nossos valores</span>
+        <h2 class="sec-title light" id="val-h2">O que nos guia</h2>
+      </div>
+
+      <div class="val-grid">
+        <div class="val-card anim">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+          </div>
+          <h3>Compromisso</h3>
+          <p>Comprometimento total com o cliente em cada serviço prestado.</p>
+        </div>
+        <div class="val-card anim" style="animation-delay:.08s">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          </div>
+          <h3>Honestidade</h3>
+          <p>Transparência em todas as etapas do serviço e no relacionamento.</p>
+        </div>
+        <div class="val-card anim" style="animation-delay:.16s">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+          </div>
+          <h3>Qualidade</h3>
+          <p>Qualidade garantida em cada conserto e manutenção realizada.</p>
+        </div>
+        <div class="val-card anim" style="animation-delay:.24s">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <h3>Agilidade</h3>
+          <p>Respostas rápidas e execução eficiente para minimizar o tempo parado.</p>
+        </div>
+        <div class="val-card anim" style="animation-delay:.32s">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round"/><line x1="2" y1="12" x2="4" y2="12" stroke-linecap="round"/><line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Profissionalismo</h3>
+          <p>Respeito, pontualidade e organização em todos os atendimentos.</p>
+        </div>
+        <div class="val-card anim" style="animation-delay:.4s">
+          <div class="val-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+          </div>
+          <h3>Melhoria contínua</h3>
+          <p>Busca constante por aperfeiçoamento técnico e nos processos de atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVIÇOS
+  ═══════════════════════════════════════ -->
+  <section id="servicos" aria-labelledby="serv-h2">
+    <div class="container">
+      <div class="serv-hd">
+        <div>
+          <span class="label">O que fazemos</span>
+          <h2 class="sec-title" id="serv-h2">Nossos serviços</h2>
+        </div>
+        <a href="https://wa.me/5546999829127"
+           class="btn-prim"
+           target="_blank" rel="noopener noreferrer"
+           style="flex-shrink:0"
+           aria-label="Solicitar orçamento pelo WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Solicitar orçamento
+        </a>
+      </div>
+
+      <div class="serv-grid">
+        <article class="serv-card anim">
+          <div class="serv-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          </div>
+          <span class="serv-tag">Preventiva</span>
+          <h3>Manutenção preventiva</h3>
+          <p>Evite problemas antes que aconteçam. A manutenção preventiva aumenta a vida útil de equipamentos e instalações, reduzindo custos e paradas não programadas.</p>
+          <ul class="serv-list">
+            <li>Inspeção periódica de equipamentos</li>
+            <li>Identificação antecipada de falhas</li>
+            <li>Maior vida útil dos equipamentos</li>
+            <li>Redução de custos com reparos emergenciais</li>
+          </ul>
+        </article>
+
+        <article class="serv-card anim" style="animation-delay:.15s">
+          <div class="serv-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75a4.5 4.5 0 01-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 11-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 016.336-4.486l-3.276 3.276a3.004 3.004 0 002.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852z"/></svg>
+          </div>
+          <span class="serv-tag">Corretiva</span>
+          <h3>Manutenção corretiva</h3>
+          <p>Conserto rápido e eficiente de falhas, defeitos e danos. Quando algo para de funcionar, a MM Mailson está pronta para resolver com agilidade e competência.</p>
+          <ul class="serv-list">
+            <li>Diagnóstico preciso e rápido</li>
+            <li>Conserto eficiente de falhas e defeitos</li>
+            <li>Atendimento residencial e comercial</li>
+            <li>Solução definitiva para o problema</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PRODUTOS
+  ═══════════════════════════════════════ -->
+  <section id="produtos" aria-labelledby="prod-h2">
+    <div class="container">
+      <div class="prod-hd anim">
+        <span class="label">Produtos</span>
+        <h2 class="sec-title" id="prod-h2">Eletrodomésticos disponíveis</h2>
+        <p class="sec-desc center">
+          Além dos serviços de manutenção, também comercializamos eletrodomésticos em ótimas condições.
+          Entre em contato para consultar disponibilidade e valores.
+        </p>
+      </div>
+
+      <div class="prod-grid">
+        <div class="prod-card anim">
+          <div class="prod-top">
+            <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?fm=jpg&q=80&w=800&auto=format&fit=crop"
+                 alt="Máquina de lavar"
+                 loading="lazy">
+          </div>
+          <div class="prod-body">
+            <h3>Máquina de lavar</h3>
+            <p>
+              Máquinas de lavar disponíveis para venda — equipamentos revisados e em bom estado de conservação.
+              Consulte disponibilidade e condições de pagamento diretamente pelo WhatsApp.
+            </p>
+            <a href="https://wa.me/5546999829127"
+               class="btn-prim"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Consultar disponibilidade de máquina de lavar pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Consultar disponibilidade
+            </a>
+          </div>
+        </div>
+
+        <div class="prod-card anim" style="animation-delay:.15s">
+          <div class="prod-top">
+            <img src="https://images.unsplash.com/photo-1589241534732-26031c00f37c?fm=jpg&q=80&w=800&auto=format&fit=crop"
+                 alt="Micro-ondas"
+                 loading="lazy">
+          </div>
+          <div class="prod-body">
+            <h3>Micro-ondas</h3>
+            <p>
+              Micro-ondas disponíveis para venda — equipamentos revisados, testados e prontos para uso.
+              Consulte disponibilidade e condições de pagamento diretamente pelo WhatsApp.
+            </p>
+            <a href="https://wa.me/5546999829127"
+               class="btn-prim"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Consultar disponibilidade de micro-ondas pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Consultar disponibilidade
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       QUALIDADE
+  ═══════════════════════════════════════ -->
+  <section id="qualidade" aria-labelledby="qual-h2">
+    <div class="container">
+      <div class="qual-hd anim">
+        <span class="label light">Nossa qualidade</span>
+        <h2 class="sec-title light" id="qual-h2">Por que nos escolher?</h2>
+      </div>
+
+      <div class="qual-grid">
+        <div class="qual-item anim">
+          <span class="qual-star" aria-hidden="true">
+            <!-- troféu / qualidade -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-4.5A6.75 6.75 0 0012 7.5a6.75 6.75 0 00-4.5 6.75v4.5m9 0H7.5M9 7.5V6a3 3 0 116 0v1.5"/></svg>
+          </span>
+          <h3>Qualidade do serviço</h3>
+        </div>
+        <div class="qual-item anim" style="animation-delay:.08s">
+          <span class="qual-star" aria-hidden="true">
+            <!-- relógio / pontualidade -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <h3>Pontualidade no atendimento</h3>
+        </div>
+        <div class="qual-item anim" style="animation-delay:.16s">
+          <span class="qual-star" aria-hidden="true">
+            <!-- brilho / organização -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+          </span>
+          <h3>Organização e limpeza</h3>
+        </div>
+        <div class="qual-item anim" style="animation-delay:.24s">
+          <span class="qual-star" aria-hidden="true">
+            <!-- etiqueta / custo-benefício -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+          </span>
+          <h3>Custo-benefício</h3>
+        </div>
+        <div class="qual-item anim" style="animation-delay:.32s">
+          <span class="qual-star" aria-hidden="true">
+            <!-- coração / atendimento e confiança -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          </span>
+          <h3>Atendimento e confiança</h3>
+        </div>
+      </div>
+
+      <div class="qual-desc anim">
+        <p>A MM Mailson Manutenção preza pela satisfação total de seus clientes, buscando sempre oferecer
+           um atendimento de qualidade, com agilidade, respeito e eficiência em cada serviço prestado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTATO
+  ═══════════════════════════════════════ -->
+  <section id="contato" aria-labelledby="cont-h2">
+    <div class="container">
+      <div class="cont-hd anim">
+        <span class="label">Fale conosco</span>
+        <h2 class="sec-title" id="cont-h2">Entre em contato</h2>
+        <p class="sec-desc center">
+          Estamos prontos para atender você. Fale pelo WhatsApp, envie um e-mail ou venha nos visitar.
+        </p>
+      </div>
+
+      <div class="cont-grid">
+        <!-- informações -->
+        <div class="cont-info anim">
+          <div class="cont-item">
+            <div class="cont-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <h3>Endereço</h3>
+              <p>Rua Luiz Costela, 176<br>Bairro São Luiz</p>
+            </div>
+          </div>
+
+          <div class="cont-item">
+            <div class="cont-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div>
+              <h3>E-mail</h3>
+              <a href="mailto:mailsonsilvasilva21@gmail.com">mailsonsilvasilva21@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="cont-item">
+            <div class="cont-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <h3>WhatsApp</h3>
+              <a href="https://wa.me/5546999829127" target="_blank" rel="noopener noreferrer">
+                (46) 9 9982-9127
+              </a>
+            </div>
+          </div>
+
+          <div class="cont-item">
+            <div class="cont-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h3>Horário de atendimento</h3>
+              <p>Segunda a sábado<br>08:00 às 18:00</p>
+            </div>
+          </div>
+
+          <div class="cont-item">
+            <div class="cont-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+            </div>
+            <div>
+              <h3>CNPJ</h3>
+              <p>40.061.309/0001-06</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- mapa -->
+        <div class="cont-map anim" style="animation-delay:.18s">
+          <div class="cont-map-header">
+            <h3>Nossa localização</h3>
+            <p>Rua Luiz Costela, 176 — Bairro São Luiz</p>
+          </div>
+          <iframe
+            src="https://maps.google.com/maps?q=Rua+Luiz+Costela+176+Bairro+São+Luiz&output=embed"
+            title="Localização MM Mailson Manutenção — Rua Luiz Costela, 176, Bairro São Luiz"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <!-- brand -->
+        <div class="foot-brand">
+          <img src="1777383737245_logotop.jpeg" alt="Logotipo MM Mailson Manutenção" class="foot-logo">
+          <p>Serviços de manutenção preventiva e corretiva com qualidade, agilidade e confiança para residências e comércios.</p>
+          <div class="foot-social">
+            <a href="#" class="soc-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook MM Mailson Manutenção">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- serviços -->
+        <div class="foot-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Manutenção preventiva</a></li>
+            <li><a href="#servicos">Manutenção corretiva</a></li>
+            <li><a href="#produtos">Máquinas de lavar</a></li>
+            <li><a href="#produtos">Micro-ondas</a></li>
+          </ul>
+        </div>
+
+        <!-- contato -->
+        <div class="foot-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5546999829127" target="_blank" rel="noopener noreferrer">(46) 9 9982-9127</a></li>
+            <li><a href="mailto:mailsonsilvasilva21@gmail.com">mailsonsilvasilva21@gmail.com</a></li>
+            <li><a href="#contato">Rua Luiz Costela, 176 — Bairro São Luiz</a></li>
+            <li><a href="#contato">Seg–Sáb: 08:00–18:00</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <p>© 2026 MM Mailson Manutenção. Todos os direitos reservados.</p>
+        <p>CNPJ: 40.061.309/0001-06</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       RODAPÉ MONTESITE — Atualização automática
+  ═══════════════════════════════════════ -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- ═══════════════════════════════════════
+       WHATSAPP FLUTUANTE
+  ═══════════════════════════════════════ -->
+  <a href="https://wa.me/5546999829127"
+     class="wa-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Entrar em contato pelo WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+  <script>
+    /* Header scroll */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* Menu mobile */
+    const ham     = document.getElementById('ham');
+    const mobileNav = document.getElementById('mobileNav');
+
+    ham.addEventListener('click', () => {
+      const open = ham.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', open);
+    });
+
+    function closeMenu() {
+      ham.classList.remove('open');
+      mobileNav.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+    }
+
+    /* Animações por scroll */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('on');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.anim').forEach(el => io.observe(el));
+
+    /* Destaque do link ativo no menu */
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('nav:not(.mobile-nav) a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) cur = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${cur}` ? 'var(--accent)' : '';
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
