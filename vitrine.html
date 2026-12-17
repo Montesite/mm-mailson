@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine - MM Mailson Manutenção</title>
+  <meta name="description" content="Vitrine de produtos MM Mailson Manutenção — Eletrodomésticos revisados e prontos para uso. Máquinas de lavar, micro-ondas e muito mais.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vitrine de Produtos - MM Mailson Manutenção">
+  <meta property="og:description" content="Confira nossos eletrodomésticos disponíveis para venda. Equipamentos revisados e em ótimas condições.">
+  <meta property="og:image" content="https://www.mmmailsonmanutencoes.com.br/1777383737245_logotop.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mmmailsonmanutencoes.com.br/vitrine.html">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="1777383737245_logotop.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="1777383737245_logotop.jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── VARIÁVEIS ── */
+    :root {
+      --dark:        #060f1e;
+      --navy:        #0d1f3c;
+      --blue:        #1a4fd6;
+      --blue-hover:  #2563eb;
+      --accent:      #3b82f6;
+      --light-blue:  #93c5fd;
+      --white:       #f8faff;
+      --border-dark: rgba(59,130,246,.14);
+      --font-h:      'Bebas Neue', sans-serif;
+      --font-b:      'Source Sans 3', sans-serif;
+      --header-h:    80px;
+      --tr:          .3s ease;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-b);
+      background: white;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-b); }
+
+    /* ── UTILITÁRIOS ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────────────────────────
+       HEADER — idêntico ao index
+    ───────────────────────────────────────── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(6,15,30,.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+      transition: background var(--tr), box-shadow var(--tr);
+    }
+    #header.scrolled {
+      background: rgba(6,15,30,1);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+    }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 11px;
+      flex-shrink: 0;
+    }
+    .logo-img {
+      height: 50px; width: auto; object-fit: contain;
+      border-radius: 6px;
+    }
+
+    nav { display: flex; align-items: center; gap: 1.8rem; }
+
+    nav a {
+      font-size: .82rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: rgba(248,250,255,.72);
+      position: relative;
+      transition: color var(--tr);
+    }
+    nav a::after {
+      content: '';
+      position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width var(--tr);
+      border-radius: 2px;
+    }
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 8px 18px !important;
+      border-radius: 7px !important;
+      transition: background var(--tr), transform var(--tr) !important;
+    }
+    .nav-cta:hover { background: var(--blue-hover) !important; transform: translateY(-1px) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 23px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all var(--tr);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* MOBILE NAV */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 999;
+      background: rgba(6,15,30,.98);
+      backdrop-filter: blur(14px);
+      flex-direction: column; gap: 0;
+      padding: 1rem 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+      animation: slideDown .25s ease;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: rgba(248,250,255,.78);
+      font-size: .9rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(59,130,246,.1);
+      transition: color var(--tr);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--accent); }
+    .mobile-nav .nav-cta {
+      margin-top: .75rem; text-align: center;
+      border-bottom: none !important; padding: .75rem !important;
+      border-radius: 8px !important;
+    }
+
+    /* ── IFRAME ── */
+    #vitrine-iframe {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      border: none;
+      display: block;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      :root { --header-h: 68px; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+
+      iframe {
+        padding-bottom: 50px !important;
+        height: calc(100vh - 118px) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="MM Mailson Manutenção — página inicial">
+        <img src="1777383737245_logotop.jpeg" alt="Logotipo MM Mailson Manutenção" class="logo-img">
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a href="index.html#hero">Início</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="vitrine.html" style="color:var(--light-blue)">Vitrine</a>
+        <a href="index.html#qualidade">Qualidade</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+
+      <button class="hamburger" id="ham" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+      <a href="index.html#hero"      onclick="closeMenu()">Início</a>
+      <a href="index.html#sobre"     onclick="closeMenu()">Sobre</a>
+      <a href="index.html#servicos"  onclick="closeMenu()">Serviços</a>
+      <a href="index.html#produtos"  onclick="closeMenu()">Produtos</a>
+      <a href="vitrine.html" style="color:var(--accent)">Vitrine</a>
+      <a href="index.html#qualidade" onclick="closeMenu()">Qualidade</a>
+      <a href="index.html#contato"   onclick="closeMenu()">Contato</a>
+      <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- ── IFRAME VITRINE ── -->
+  <iframe
+    id="vitrine-iframe"
+    src="https://mmmailsonmanutencao.egestor.com.br/vitrine/"
+    title="Vitrine de produtos MM Mailson Manutenção"
+    loading="eager"
+    allowfullscreen>
+  </iframe>
+
+  <!-- ── FOOTER ── -->
+  <footer style="position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; padding: 1rem; text-align: center; font-size: 0.875rem; z-index: 100;">
+    <a href="index.html#hero" style="color: #0d1f3c; text-decoration: none; font-weight: 600; transition: color 0.3s;">← Voltar para Início</a>
+    <p style="margin-top: 0.5rem; color: #666; font-size: 0.75rem;">© 2026 MM Mailson Manutenção</p>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const ham = document.getElementById('ham');
+    const mobileNav = document.getElementById('mobileNav');
+
+    ham.addEventListener('click', () => {
+      const open = ham.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', open);
+    });
+
+    function closeMenu() {
+      ham.classList.remove('open');
+      mobileNav.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+    }
+  </script>
+
+</body>
+</html>

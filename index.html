@@ -163,6 +163,9 @@
       stroke: var(--blue); fill: none;
       stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
     }
+    .cont-ico--fill svg {
+      fill: var(--blue); stroke: none;
+    }
     .qual-star svg {
       width: 26px; height: 26px;
       fill: #f59e0b; stroke: #f59e0b;
@@ -224,18 +227,7 @@
       height: 50px; width: auto; object-fit: contain;
       border-radius: 6px;
     }
-    .logo-txt {
-      font-family: var(--font-h);
-      font-size: 1.35rem; letter-spacing: .1em;
-      color: var(--white); line-height: 1;
-    }
-    .logo-txt small {
-      display: block;
-      font-family: var(--font-b);
-      font-size: .65rem; font-weight: 400;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--light-blue); margin-top: 3px;
-    }
+
 
     nav { display: flex; align-items: center; gap: 1.8rem; }
 
@@ -362,40 +354,36 @@
 
     .hero-inner {
       position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      column-gap: 4rem;
       width: 100%;
+      align-items: center;
     }
 
     .hero-content {
-      max-width: 600px;
+      grid-column: 1; grid-row: 1;
+      max-width: 480px;
       position: relative; z-index: 3;
+      text-align: left;
     }
 
-    .hero-visual {
+    .hero-logo {
+      grid-column: 2; grid-row: 1;
       display: flex; align-items: center; justify-content: center;
     }
-    .hero-visual-frame {
-      position: relative;
-      border-radius: 20px; overflow: hidden;
-      width: 100%; max-width: 480px;
-      aspect-ratio: 4/3;
-      box-shadow: var(--sh-lg);
-    }
-    .hero-visual-frame img {
-      width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(.85) saturate(1.1);
-    }
-    .hero-visual-frame::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(26,79,214,.35), rgba(6,15,30,.4));
+    .hero-logo img {
+      width: 500px; height: auto;
+      object-fit: contain;
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.5), 0 0 0 1px rgba(59,130,246,.2);
     }
 
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(59,130,246,.14);
-      border: 1px solid rgba(59,130,246,.28);
+      background: rgba(59,130,246,.18);
+      border: 1px solid rgba(59,130,246,.4);
       border-radius: 100px;
       padding: 6px 16px;
       font-size: .75rem; font-weight: 700;
@@ -411,72 +399,118 @@
       flex-shrink: 0;
     }
 
-    .hero h1 {
+    #hero h1 {
       font-family: var(--font-h);
-      font-size: clamp(4.2rem, 9vw, 8rem);
+      font-size: clamp(2.8rem, 6vw, 5rem);
       line-height: .88; letter-spacing: .025em;
       color: #ffffff;
-      text-shadow: 0 2px 20px rgba(0,0,0,.5);
-      margin-bottom: 1.4rem;
+      text-shadow: 0 4px 32px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.5);
+      margin-bottom: 1.6rem;
       animation: fadeInUp .85s .2s ease both;
     }
-    .hero h1 em { color: var(--accent); font-style: normal; display: block; }
+    #hero h1 em { color: var(--accent); font-style: normal; display: block; }
 
-    .hero h2 {
+    #hero h2 {
       font-family: var(--font-b);
-      font-size: clamp(.95rem, 2.2vw, 1.2rem);
-      font-weight: 400; line-height: 1.7;
-      color: rgba(248,250,255,.9);
-      text-shadow: 0 1px 12px rgba(0,0,0,.5);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-weight: 400; line-height: 1.75;
+      color: #e8eeff;
+      text-shadow: 0 2px 16px rgba(0,0,0,.6);
+      max-width: 540px;
+      margin: 0 0 2.5rem;
       animation: fadeInUp .85s .38s ease both;
     }
 
     .hero-btns {
       display: flex; gap: 1rem; flex-wrap: wrap;
+      justify-content: flex-start;
       animation: fadeInUp .85s .54s ease both;
     }
 
     .hero-stats {
-      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      grid-column: 1 / -1; grid-row: 2;
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      justify-content: center;
       margin-top: 3.5rem; padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,.09);
+      border-top: 1px solid rgba(255,255,255,.12);
+      width: 100%;
       animation: fadeInUp .85s .7s ease both;
     }
     .hstat-val {
       font-family: var(--font-h);
-      font-size: 2.4rem; letter-spacing: .03em;
-      color: var(--white); line-height: 1;
+      font-size: 2.6rem; letter-spacing: .03em;
+      color: #ffffff; line-height: 1;
+      text-shadow: 0 2px 12px rgba(0,0,0,.4);
     }
-    .hstat-val sup { color: var(--accent); font-size: 1.6rem; }
+    .hstat-val sup { color: var(--accent); font-size: 1.7rem; }
     .hstat-lbl {
-      font-size: .75rem; text-transform: uppercase;
-      letter-spacing: .12em; color: rgba(248,250,255,.45);
-      margin-top: 4px;
+      font-size: .78rem; text-transform: uppercase;
+      letter-spacing: .12em; color: rgba(220,232,255,.7);
+      margin-top: 5px;
     }
 
     /* ─────────────────────────────────────────
-       TIRA AZUL
+       TIRA AZUL — MARQUEE
     ───────────────────────────────────────── */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
     .strip {
       background: var(--blue); padding: 1.1rem 0;
       overflow: hidden;
     }
+    .strip-track {
+      display: flex; align-items: center;
+      white-space: nowrap;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .strip-track:hover { animation-play-state: paused; }
     .strip-inner {
       display: flex; gap: 2.8rem; align-items: center;
-      white-space: nowrap;
     }
     .strip-item {
       display: flex; align-items: center; gap: 9px;
       font-size: .8rem; font-weight: 700;
       letter-spacing: .12em; text-transform: uppercase;
       color: rgba(255,255,255,.9); flex-shrink: 0;
+      padding-right: 2.8rem;
     }
     .strip-item::before {
       content: '';
       width: 5px; height: 5px; border-radius: 50%;
       background: rgba(255,255,255,.5); flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       VALORES INLINE (em Nossa história)
+    ───────────────────────────────────────── */
+    .valores-inline { margin-top: .5rem; }
+    .val-pills {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin-top: .8rem;
+    }
+    .val-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: .78rem; font-weight: 600;
+      color: var(--text);
+      transition: background var(--tr), border-color var(--tr);
+    }
+    .val-pill:hover {
+      background: rgba(26,79,214,.07);
+      border-color: var(--blue);
+    }
+    .val-pill svg {
+      width: 14px; height: 14px;
+      stroke: var(--blue); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     /* ─────────────────────────────────────────
@@ -496,21 +530,17 @@
     }
     .about-frame {
       position: relative; z-index: 1;
-      border-radius: 14px; overflow: hidden;
+      border-radius: 20px; overflow: hidden;
       background: var(--navy);
-      aspect-ratio: 1/1.1;
       display: flex; align-items: center; justify-content: center;
-      padding: 2.5rem;
+      padding: 0;
       box-shadow: var(--sh-lg);
     }
     .about-frame img {
-      width: 72%; filter: brightness(1.1) drop-shadow(0 0 30px rgba(59,130,246,.3));
-    }
-    .about-frame::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(150deg, rgba(26,79,214,.12), rgba(6,15,30,.3));
-      pointer-events: none;
+      width: 100%; height: auto;
+      border-radius: 20px;
+      display: block;
+      filter: brightness(1.05) drop-shadow(0 0 20px rgba(59,130,246,.2));
     }
     .deco-sq {
       position: absolute; bottom: 20px; right: 0;
@@ -560,43 +590,6 @@
     }
     .mvv-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
 
-    /* ─────────────────────────────────────────
-       VALORES
-    ───────────────────────────────────────── */
-    #valores { padding: 90px 0; background: var(--dark); }
-
-    .valores-hd { text-align: center; margin-bottom: 3.5rem; }
-
-    .val-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
-    }
-    .val-card {
-      background: rgba(255,255,255,.035);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--r); padding: 2rem 1.75rem;
-      text-align: center;
-      transition: background var(--tr), border-color var(--tr), transform var(--tr);
-    }
-    .val-card:hover {
-      background: rgba(26,79,214,.14);
-      border-color: rgba(59,130,246,.36);
-      transform: translateY(-6px);
-    }
-    .val-ico {
-      width: 54px; height: 54px;
-      background: rgba(59,130,246,.12);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto .9rem;
-      transition: background var(--tr);
-    }
-    .val-card:hover .val-ico { background: rgba(59,130,246,.22); }
-
-    .val-card h3 {
-      font-family: var(--font-h); font-size: 1.2rem;
-      letter-spacing: .05em; color: var(--white); margin-bottom: .4rem;
-    }
-    .val-card p { font-size: .84rem; color: rgba(248,250,255,.5); line-height: 1.55; }
 
     /* ─────────────────────────────────────────
        SERVIÇOS
@@ -608,7 +601,7 @@
       align-items: flex-end; gap: 2rem; margin-bottom: 3.5rem;
     }
 
-    .serv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .serv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 
     .serv-card {
       background: var(--white);
@@ -662,8 +655,8 @@
     .prod-hd { text-align: center; margin-bottom: 3.5rem; }
 
     .prod-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;
+      max-width: 960px; margin: 0 auto;
     }
 
     .prod-card {
@@ -677,7 +670,7 @@
 
     .prod-top {
       position: relative; overflow: hidden;
-      height: 200px;
+      height: 260px;
     }
     .prod-top img {
       width: 100%; height: 100%; object-fit: cover;
@@ -860,14 +853,91 @@
     .wa-float svg { width: 30px; height: 30px; fill: #fff; }
 
     /* ─────────────────────────────────────────
+       CTA VITRINE
+    ───────────────────────────────────────── */
+    #vitrine-cta {
+      padding: 100px 0;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #vitrine-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(26,79,214,.22) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 80% 50%, rgba(59,130,246,.08) 0%, transparent 60%);
+    }
+
+    .vcta-inner {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5rem;
+    }
+
+    .vcta-content { max-width: 520px; }
+
+    .vcta-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    /* ilustração mockup de vitrine */
+    .vcta-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vcta-screen {
+      width: 100%; max-width: 380px;
+      background: rgba(13,31,60,.8);
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(59,130,246,.1);
+    }
+    .vcta-screen-top {
+      display: flex; align-items: center; gap: 6px;
+      padding: 12px 16px;
+      background: rgba(6,15,30,.6);
+      border-bottom: 1px solid rgba(59,130,246,.1);
+    }
+    .vcta-screen-top span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .vcta-screen-top span:nth-child(1) { background: #ff5f57; }
+    .vcta-screen-top span:nth-child(2) { background: #febc2e; }
+    .vcta-screen-top span:nth-child(3) { background: #28c840; }
+
+    .vcta-screen-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .vcta-prod-row {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(59,130,246,.1);
+      border-radius: 10px;
+      padding: .9rem 1rem;
+      animation: fadeInUp .5s ease both;
+    }
+    .vcta-prod-thumb {
+      width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(26,79,214,.4), rgba(59,130,246,.2));
+    }
+    .vcta-prod-lines { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .vcta-prod-lines div {
+      height: 8px; border-radius: 4px;
+      background: rgba(255,255,255,.12);
+    }
+    .vcta-prod-lines div:first-child { width: 70%; }
+    .vcta-prod-lines div:last-child { width: 45%; background: rgba(59,130,246,.3); }
+
+    /* ─────────────────────────────────────────
        RESPONSIVO
     ───────────────────────────────────────── */
     @media (max-width: 1024px) {
-      .val-grid { grid-template-columns: repeat(3, 1fr); }
       .qual-grid { grid-template-columns: repeat(3, 1fr); }
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
-      .hero h1 { font-size: clamp(4.2rem, 11vw, 9rem); }
+      #hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); }
+      .serv-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -878,12 +948,11 @@
 
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .about-vis { order: -1; max-width: 360px; margin: 0 auto; }
-      .about-badge { right: 0; }
+      .about-badge { display: none; }
 
       .mvv { grid-template-columns: 1fr; }
       .mvv-card:first-child { grid-column: span 1; }
 
-      .val-grid { grid-template-columns: 1fr 1fr; }
 
       .serv-hd { flex-direction: column; align-items: flex-start; }
       .serv-grid { grid-template-columns: 1fr; }
@@ -897,12 +966,22 @@
       .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
       .foot-bottom { flex-direction: column; align-items: flex-start; }
 
-      .hero-stats { gap: 1.5rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-logo { grid-column: 1; grid-row: 1; justify-content: flex-start; margin-bottom: 2rem; }
+      .hero-logo img { width: 100%; max-width: 420px; height: auto; }
+      .hero-content { grid-row: 2; text-align: left; }
+      .hero-stats { grid-column: 1; grid-row: 3; gap: 1.5rem; }
+
+      .vcta-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .vcta-visual { display: none; }
+      .vcta-btns { flex-direction: column; }
+      .vcta-btns .btn-prim,
+      .vcta-btns .btn-ghost { width: 100%; justify-content: center; }
     }
 
     @media (max-width: 480px) {
-      .val-grid { grid-template-columns: 1fr; }
       .qual-grid { grid-template-columns: 1fr 1fr; }
+      .qual-item:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
       .hero-btns { flex-direction: column; }
       .hero-btns .btn-prim,
       .hero-btns .btn-ghost { width: 100%; justify-content: center; }
@@ -919,16 +998,14 @@
     <div class="container header-inner">
       <a href="#hero" class="logo" aria-label="MM Mailson Manutenção — página inicial">
         <img src="1777383737245_logotop.jpeg" alt="Logotipo MM Mailson Manutenção" class="logo-img">
-        <div class="logo-txt">
-          MM Mailson
-          <small>Manutenção</small>
-        </div>
       </a>
 
       <nav aria-label="Navegação principal">
+        <a href="#hero">Início</a>
         <a href="#sobre">Sobre</a>
         <a href="#servicos">Serviços</a>
         <a href="#produtos">Produtos</a>
+        <a href="vitrine.html" style="color:var(--light-blue)">Vitrine</a>
         <a href="#qualidade">Qualidade</a>
         <a href="#contato">Contato</a>
         <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -940,9 +1017,11 @@
     </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+      <a href="#hero"       onclick="closeMenu()">Início</a>
       <a href="#sobre"      onclick="closeMenu()">Sobre</a>
       <a href="#servicos"   onclick="closeMenu()">Serviços</a>
       <a href="#produtos"   onclick="closeMenu()">Produtos</a>
+      <a href="vitrine.html" style="color:var(--accent)">Vitrine</a>
       <a href="#qualidade"  onclick="closeMenu()">Qualidade</a>
       <a href="#contato"    onclick="closeMenu()">Contato</a>
       <a href="https://wa.me/5546999829127" class="nav-cta" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">WhatsApp</a>
@@ -959,10 +1038,11 @@
 
     <div class="container">
       <div class="hero-inner">
+
         <div class="hero-content">
           <div class="hero-pill" role="note">
             <i aria-hidden="true"></i>
-            Manutenção profissional
+            Especialista em eletrodomésticos
           </div>
 
           <h1 id="hero-h1">
@@ -970,7 +1050,7 @@
             <em>Manutenção</em>
           </h1>
 
-          <h2>Solução rápida, resultado forte. Serviços de manutenção preventiva e corretiva para residências e comércios com qualidade, agilidade e confiança.</h2>
+          <h2>Conserto e manutenção de eletrodomésticos com rapidez, eficiência e garantia. Panela elétrica, chaleira, cilindro elétrico, climatizador, forno, máquina de lavar e muito mais.</h2>
 
           <div class="hero-btns">
             <a href="https://wa.me/5546999829127"
@@ -985,46 +1065,57 @@
               Ver serviços
             </a>
           </div>
+        </div>
 
-          <div class="hero-stats" aria-label="Destaques da empresa">
-            <div>
-              <div class="hstat-val">100<sup>%</sup></div>
-              <div class="hstat-lbl">Comprometimento</div>
-            </div>
-            <div>
-              <div class="hstat-val">2<sup>+</sup></div>
-              <div class="hstat-lbl">Serviços especializados</div>
-            </div>
-            <div>
-              <div class="hstat-val">Seg<sup>–</sup>Sáb</div>
-              <div class="hstat-lbl">08:00 às 18:00</div>
-            </div>
+        <div class="hero-logo" aria-hidden="true">
+          <img src="hero.jpeg" alt="Mailson Técnico Especialista">
+        </div>
+
+        <div class="hero-stats" aria-label="Destaques da empresa">
+          <div>
+            <div class="hstat-val">100<sup>%</sup></div>
+            <div class="hstat-lbl">Comprometimento</div>
+          </div>
+          <div>
+            <div class="hstat-val">5<sup>+</sup></div>
+            <div class="hstat-lbl">Especialidades atendidas</div>
+          </div>
+          <div>
+            <div class="hstat-val">Seg<sup>–</sup>Sáb</div>
+            <div class="hstat-lbl">08:00 às 18:00</div>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-visual-frame">
-            <img src="https://images.unsplash.com/photo-1616103755330-53688ce1c14b?fm=jpg&q=80&w=900&auto=format&fit=crop"
-                 alt="Ferramentas de manutenção"
-                 loading="eager">
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- tira azul -->
   <div class="strip" aria-hidden="true">
-    <div class="container">
+    <div class="strip-track">
       <div class="strip-inner">
         <span class="strip-item">Manutenção preventiva</span>
         <span class="strip-item">Manutenção corretiva</span>
-        <span class="strip-item">Atendimento residencial</span>
-        <span class="strip-item">Atendimento comercial</span>
+        <span class="strip-item">Panela elétrica</span>
+        <span class="strip-item">Chaleira elétrica</span>
+        <span class="strip-item">Cilindro elétrico</span>
+        <span class="strip-item">Climatizador</span>
         <span class="strip-item">Máquinas de lavar</span>
-        <span class="strip-item">Micro-ondas</span>
+        <span class="strip-item">Forno elétrico</span>
+        <span class="strip-item">Ventiladores</span>
+        <span class="strip-item">Atendimento residencial</span>
         <span class="strip-item">Qualidade garantida</span>
-        <span class="strip-item">Agilidade no serviço</span>
+        <span class="strip-item">Manutenção preventiva</span>
+        <span class="strip-item">Manutenção corretiva</span>
+        <span class="strip-item">Panela elétrica</span>
+        <span class="strip-item">Chaleira elétrica</span>
+        <span class="strip-item">Cilindro elétrico</span>
+        <span class="strip-item">Climatizador</span>
+        <span class="strip-item">Máquinas de lavar</span>
+        <span class="strip-item">Forno elétrico</span>
+        <span class="strip-item">Ventiladores</span>
+        <span class="strip-item">Atendimento residencial</span>
+        <span class="strip-item">Qualidade garantida</span>
       </div>
     </div>
   </div>
@@ -1039,16 +1130,10 @@
         <!-- visual -->
         <div class="about-vis anim">
           <div class="about-frame">
-            <img src="1777383737245_logotop.jpeg" alt="Logo MM Mailson Manutenção em destaque">
+            <img src="novas%20infos.jpeg" alt="MM Mailson Manutenção — especialista em eletrodomésticos">
           </div>
           <div class="deco-sq" aria-hidden="true"></div>
           <div class="deco-brd" aria-hidden="true"></div>
-          <div class="about-badge" aria-hidden="true">
-            <span class="bnum">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-            </span>
-            <span class="blbl">Serviço confiável</span>
-          </div>
         </div>
 
         <!-- texto -->
@@ -1056,23 +1141,53 @@
           <span class="label">Nossa história</span>
           <h2 class="sec-title" id="sobre-h2">Sobre a MM Mailson Manutenção</h2>
           <p class="sec-desc">
-            Fundada por Mailson, a empresa nasceu com o propósito de oferecer serviços de manutenção e
-            conserto com qualidade, confiança e agilidade — conquistando espaço no mercado local por meio
-            do comprometimento e da responsabilidade desde o primeiro dia.
+            Fundada por Mailson, a empresa nasceu com o propósito de ser referência em conserto e manutenção
+            de eletrodomésticos — atendendo com rapidez, eficiência e garantia no serviço. Do pequeno aparelho
+            ao equipamento maior, cada trabalho é tratado com comprometimento e responsabilidade.
           </p>
 
           <div class="mvv">
             <div class="mvv-card">
               <h3>Missão</h3>
-              <p>Oferecer serviços de manutenção e conserto com excelência, garantindo soluções rápidas, seguras e eficientes para nossos clientes, sempre com comprometimento e responsabilidade.</p>
+              <p>Oferecer conserto e manutenção de eletrodomésticos com excelência, garantindo soluções rápidas, seguras e eficientes, sempre com comprometimento e responsabilidade.</p>
             </div>
             <div class="mvv-card">
               <h3>Visão</h3>
-              <p>Ser referência na região em serviços de manutenção, reconhecida pela qualidade, confiança e agilidade no atendimento.</p>
+              <p>Ser a referência em Coronel Vivida e região em conserto de eletrodomésticos, reconhecida pela qualidade, confiança e agilidade no atendimento.</p>
             </div>
             <div class="mvv-card">
               <h3>Atuação</h3>
-              <p>Atendemos clientes residenciais e comerciais com soluções práticas e eficientes para reparos, instalações e manutenção em geral.</p>
+              <p>Atendemos clientes residenciais com conserto de panela elétrica, chaleira, cilindro elétrico, climatizador, forno elétrico, máquina de lavar e mais.</p>
+            </div>
+          </div>
+
+          <div class="valores-inline">
+            <span class="label" style="margin-top:2rem;">Nossos valores</span>
+            <div class="val-pills">
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                Compromisso
+              </div>
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                Honestidade
+              </div>
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                Qualidade
+              </div>
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                Agilidade
+              </div>
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round"/><line x1="2" y1="12" x2="4" y2="12" stroke-linecap="round"/><line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round"/></svg>
+                Profissionalismo
+              </div>
+              <div class="val-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                Melhoria contínua
+              </div>
             </div>
           </div>
         </div>
@@ -1081,62 +1196,6 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       VALORES
-  ═══════════════════════════════════════ -->
-  <section id="valores" aria-labelledby="val-h2">
-    <div class="container">
-      <div class="valores-hd anim">
-        <span class="label light">Nossos valores</span>
-        <h2 class="sec-title light" id="val-h2">O que nos guia</h2>
-      </div>
-
-      <div class="val-grid">
-        <div class="val-card anim">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
-          </div>
-          <h3>Compromisso</h3>
-          <p>Comprometimento total com o cliente em cada serviço prestado.</p>
-        </div>
-        <div class="val-card anim" style="animation-delay:.08s">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-          </div>
-          <h3>Honestidade</h3>
-          <p>Transparência em todas as etapas do serviço e no relacionamento.</p>
-        </div>
-        <div class="val-card anim" style="animation-delay:.16s">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
-          </div>
-          <h3>Qualidade</h3>
-          <p>Qualidade garantida em cada conserto e manutenção realizada.</p>
-        </div>
-        <div class="val-card anim" style="animation-delay:.24s">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-          </div>
-          <h3>Agilidade</h3>
-          <p>Respostas rápidas e execução eficiente para minimizar o tempo parado.</p>
-        </div>
-        <div class="val-card anim" style="animation-delay:.32s">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round"/><line x1="2" y1="12" x2="4" y2="12" stroke-linecap="round"/><line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Profissionalismo</h3>
-          <p>Respeito, pontualidade e organização em todos os atendimentos.</p>
-        </div>
-        <div class="val-card anim" style="animation-delay:.4s">
-          <div class="val-ico" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
-          </div>
-          <h3>Melhoria contínua</h3>
-          <p>Busca constante por aperfeiçoamento técnico e nos processos de atendimento.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ═══════════════════════════════════════
        SERVIÇOS
@@ -1188,6 +1247,22 @@
             <li>Solução definitiva para o problema</li>
           </ul>
         </article>
+
+        <article class="serv-card anim" style="animation-delay:.3s">
+          <div class="serv-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <span class="serv-tag">Eletrodomésticos</span>
+          <h3>Conserto de eletrodomésticos</h3>
+          <p>Especialistas no conserto de pequenos e médios eletrodomésticos. Rapidez, eficiência e garantia no serviço para manter seus equipamentos funcionando.</p>
+          <ul class="serv-list">
+            <li>Panela elétrica</li>
+            <li>Chaleira elétrica</li>
+            <li>Cilindro elétrico</li>
+            <li>Climatizador</li>
+            <li>Forno elétrico e outros aparelhos</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -1204,6 +1279,10 @@
           Além dos serviços de manutenção, também comercializamos eletrodomésticos em ótimas condições.
           Entre em contato para consultar disponibilidade e valores.
         </p>
+        <a href="vitrine.html" class="btn-prim" style="margin-top:1.4rem;display:inline-flex;" aria-label="Ver vitrine completa de produtos">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+          Ver vitrine completa
+        </a>
       </div>
 
       <div class="prod-grid">
@@ -1231,20 +1310,64 @@
 
         <div class="prod-card anim" style="animation-delay:.15s">
           <div class="prod-top">
-            <img src="https://images.unsplash.com/photo-1589241534732-26031c00f37c?fm=jpg&q=80&w=800&auto=format&fit=crop"
-                 alt="Micro-ondas"
+            <img src="microondas.jpeg"
+                 alt="Forno Elétrico Mondial Grand Family 52L"
                  loading="lazy">
           </div>
           <div class="prod-body">
-            <h3>Micro-ondas</h3>
+            <h3>Forno Elétrico</h3>
             <p>
-              Micro-ondas disponíveis para venda — equipamentos revisados, testados e prontos para uso.
+              Forno elétrico disponível para venda — equipamento revisado, testado e pronto para uso.
               Consulte disponibilidade e condições de pagamento diretamente pelo WhatsApp.
             </p>
             <a href="https://wa.me/5546999829127"
                class="btn-prim"
                target="_blank" rel="noopener noreferrer"
-               aria-label="Consultar disponibilidade de micro-ondas pelo WhatsApp">
+               aria-label="Consultar disponibilidade de forno elétrico pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Consultar disponibilidade
+            </a>
+          </div>
+        </div>
+
+        <div class="prod-card anim" style="animation-delay:.3s">
+          <div class="prod-top">
+            <img src="ventiladores.jpeg"
+                 alt="Ventiladores Mondial — mesa, parede, coluna e pedestal"
+                 loading="lazy">
+          </div>
+          <div class="prod-body">
+            <h3>Ventiladores</h3>
+            <p>
+              Ventiladores de mesa, parede, coluna e pedestal disponíveis para venda — alta performance,
+              silenciosos e com garantia. Consulte disponibilidade pelo WhatsApp.
+            </p>
+            <a href="https://wa.me/5546999829127"
+               class="btn-prim"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Consultar disponibilidade de ventiladores pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Consultar disponibilidade
+            </a>
+          </div>
+        </div>
+
+        <div class="prod-card anim" style="animation-delay:.45s">
+          <div class="prod-top" style="background:#eef2f7;">
+            <img src="climatizador.jpeg"
+                 alt="Climatizador de ambiente"
+                 loading="lazy"
+                 style="object-fit:contain; filter:none;">
+          </div>
+          <div class="prod-body">
+            <h3>Climatizador</h3>
+            <p>
+              Climatizadores disponíveis para venda — equipamentos revisados, com oscilação, múltiplas velocidades e função resfriar. Consulte disponibilidade pelo WhatsApp.
+            </p>
+            <a href="https://wa.me/5546999829127"
+               class="btn-prim"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Consultar disponibilidade de climatizador pelo WhatsApp">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Consultar disponibilidade
             </a>
@@ -1310,6 +1433,43 @@
   </section>
 
   <!-- ═══════════════════════════════════════
+       CTA VITRINE
+  ═══════════════════════════════════════ -->
+  <section id="vitrine-cta" aria-label="Acesse nossa vitrine de produtos">
+    <div class="container">
+      <div class="vcta-inner anim">
+        <div class="vcta-content">
+          <span class="label light">Vitrine online</span>
+          <h2 class="sec-title light">Veja todos os<br>produtos disponíveis</h2>
+          <p class="sec-desc light">Acesse nossa vitrine e confira o catálogo completo de eletrodomésticos revisados e prontos para uso. Atualizamos regularmente com novidades.</p>
+          <div class="vcta-btns">
+            <a href="vitrine.html" class="btn-prim" aria-label="Acessar vitrine de produtos">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+              Acessar vitrine
+            </a>
+            <a href="https://wa.me/5546999829127" class="btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Perguntar sobre produtos pelo WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Perguntar no WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="vcta-visual" aria-hidden="true">
+          <div class="vcta-screen">
+            <div class="vcta-screen-top">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="vcta-screen-body">
+              <div class="vcta-prod-row"><div class="vcta-prod-thumb"></div><div class="vcta-prod-lines"><div></div><div></div></div></div>
+              <div class="vcta-prod-row" style="animation-delay:.15s"><div class="vcta-prod-thumb"></div><div class="vcta-prod-lines"><div></div><div></div></div></div>
+              <div class="vcta-prod-row" style="animation-delay:.3s"><div class="vcta-prod-thumb"></div><div class="vcta-prod-lines"><div></div><div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
        CONTATO
   ═══════════════════════════════════════ -->
   <section id="contato" aria-labelledby="cont-h2">
@@ -1331,7 +1491,7 @@
             </div>
             <div>
               <h3>Endereço</h3>
-              <p>Rua Luiz Costela, 176<br>Bairro São Luiz</p>
+              <p>Rua Luís Costella, 176<br>Bairro São Luiz<br>Coronel Vivida – PR</p>
             </div>
           </div>
 
@@ -1346,8 +1506,8 @@
           </div>
 
           <div class="cont-item">
-            <div class="cont-ico" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <div class="cont-ico cont-ico--fill" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             </div>
             <div>
               <h3>WhatsApp</h3>
@@ -1382,11 +1542,11 @@
         <div class="cont-map anim" style="animation-delay:.18s">
           <div class="cont-map-header">
             <h3>Nossa localização</h3>
-            <p>Rua Luiz Costela, 176 — Bairro São Luiz</p>
+            <p>Rua Luís Costella, 176 — Bairro São Luiz, Coronel Vivida – PR</p>
           </div>
           <iframe
-            src="https://maps.google.com/maps?q=Rua+Luiz+Costela+176+Bairro+São+Luiz&output=embed"
-            title="Localização MM Mailson Manutenção — Rua Luiz Costela, 176, Bairro São Luiz"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d896.6547282967246!2d-52.57434182414983!3d-25.980535789326503!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94effa2ae9b8e161%3A0xc820143647c9eb73!2sR.%20Lu%C3%ADs%20Costella%2C%20176%20-%20Cel.%20Vivida%2C%20PR%2C%2085550-000!5e0!3m2!1spt-BR!2sbr!4v1777559108444!5m2!1spt-BR!2sbr"
+            title="Localização MM Mailson Manutenção — Rua Luís Costella, 176, Bairro São Luiz, Coronel Vivida – PR"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen>
@@ -1415,14 +1575,27 @@
           </div>
         </div>
 
+        <!-- navegação -->
+        <div class="foot-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="vitrine.html">Vitrine</a></li>
+          </ul>
+        </div>
+
         <!-- serviços -->
         <div class="foot-col">
           <h4>Serviços</h4>
           <ul>
             <li><a href="#servicos">Manutenção preventiva</a></li>
             <li><a href="#servicos">Manutenção corretiva</a></li>
-            <li><a href="#produtos">Máquinas de lavar</a></li>
-            <li><a href="#produtos">Micro-ondas</a></li>
+            <li><a href="#servicos">Conserto de eletrodomésticos</a></li>
+            <li><a href="#produtos">Forno elétrico, ventiladores e climatizador</a></li>
+            <li><a href="vitrine.html">Vitrine de produtos</a></li>
           </ul>
         </div>
 
@@ -1432,7 +1605,7 @@
           <ul>
             <li><a href="https://wa.me/5546999829127" target="_blank" rel="noopener noreferrer">(46) 9 9982-9127</a></li>
             <li><a href="mailto:mailsonsilvasilva21@gmail.com">mailsonsilvasilva21@gmail.com</a></li>
-            <li><a href="#contato">Rua Luiz Costela, 176 — Bairro São Luiz</a></li>
+            <li><a href="#contato">Rua Luís Costella, 176 — Bairro São Luiz, Coronel Vivida – PR</a></li>
             <li><a href="#contato">Seg–Sáb: 08:00–18:00</a></li>
           </ul>
         </div>
@@ -1449,7 +1622,7 @@
        RODAPÉ MONTESITE — Atualização automática
   ═══════════════════════════════════════ -->
   <div id="montesite-footer-badge"></div>
-  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+  <script src="https://api.montesite.com.br/functions/v1/get-footer-iframe"></script>
 
   <!-- ═══════════════════════════════════════
        WHATSAPP FLUTUANTE
